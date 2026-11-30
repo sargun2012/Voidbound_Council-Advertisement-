@@ -1,0 +1,859 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080511">
+
+<title>VOIDBOUND_COUNCIL | The Realm Between Moves</title>
+
+<meta name="description" content="Enter VOIDBOUND_COUNCIL, a global chess community united by mind and guided by purpose. Play, grow and win together.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080511;
+    --panel: #130d20;
+    --panel2: #1b102b;
+    --purple: #9333ea;
+    --violet: #a855f7;
+    --light: #d8b4fe;
+    --white: #f8f3ff;
+    --muted: #b9aacb;
+    --border: rgba(192,132,252,.24);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* BACKGROUND */
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -3;
+    background:
+      radial-gradient(ellipse at 50% 15%, rgba(111,33,177,.25), transparent 48%),
+      radial-gradient(ellipse at 5% 70%, rgba(80,25,130,.13), transparent 40%),
+      radial-gradient(ellipse at 95% 85%, rgba(120,45,180,.12), transparent 40%);
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 7%;
+    background: rgba(8,5,17,.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--light);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: white;
+}
+
+.nav {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+.nav a {
+    color: #c7b8d8;
+    font-size: 12px;
+    transition: .25s;
+}
+
+.nav a:hover {
+    color: var(--light);
+}
+
+.nav .nav-join {
+    background: linear-gradient(110deg,#7024b9,#a855f7);
+    padding: 10px 18px;
+    border-radius: 6px;
+    color: white;
+    font-weight: 700;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    padding: 100px 20px 110px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.eyebrow {
+    font-size: 11px;
+    color: #c084fc;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(48px, 9vw, 94px);
+    font-weight: 900;
+    line-height: 1.17;
+    letter-spacing: 5px;
+    background: linear-gradient(
+        110deg,
+        #ffffff 5%,
+        #e9d5ff 35%,
+        #c084fc 65%,
+        #9333ea 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 25px rgba(168,85,247,.18));
+}
+
+.hero h2 {
+    margin-top: 25px;
+    font-size: clamp(17px,3vw,25px);
+    font-weight: 400;
+    color: #e9d5ff;
+    letter-spacing: 1px;
+}
+
+.hero-description {
+    max-width: 690px;
+    margin: 18px auto 32px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.hero-line {
+    width: 90px;
+    height: 2px;
+    background: linear-gradient(90deg,transparent,#c084fc,transparent);
+    margin: 25px auto;
+}
+
+.join-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 31px;
+    border-radius: 7px;
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    background: linear-gradient(110deg,#7023bd,#a855f7,#7023bd);
+    box-shadow: 0 0 25px rgba(168,85,247,.3);
+    transition: .3s;
+}
+
+.join-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 38px rgba(168,85,247,.55);
+}
+
+/* INTRO STRIP */
+
+.intro-strip {
+    max-width: 1000px;
+    margin: -35px auto 75px;
+    padding: 23px;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    background: linear-gradient(120deg,#1b1129,#100b19);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.strip-item strong {
+    display: block;
+    font-family: 'Orbitron',sans-serif;
+    font-size: 13px;
+    color: #e9d5ff;
+    margin-bottom: 6px;
+}
+
+.strip-item span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* GIVEAWAY */
+
+.giveaway {
+    max-width: 1050px;
+    margin: 0 auto 85px;
+    padding: 34px 20px;
+    text-align: center;
+    border: 1px solid #8546bd;
+    border-radius: 13px;
+    background:
+      radial-gradient(ellipse at center,rgba(147,51,234,.17),transparent 75%),
+      linear-gradient(120deg,#211332,#140b20,#241138);
+    box-shadow: 0 0 35px rgba(147,51,234,.12);
+}
+
+.giveaway .diamond {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.giveaway h2 {
+    font-family: 'Orbitron',sans-serif;
+    font-size: clamp(17px,3vw,23px);
+    color: #e9d5ff;
+    margin-bottom: 12px;
+}
+
+.giveaway p {
+    color: #c8b5dc;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 75px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-heading .small {
+    color: #a855f7;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 13px;
+}
+
+.section-heading h2 {
+    font-family: 'Orbitron',sans-serif;
+    font-size: clamp(22px,4vw,32px);
+    color: #e9d5ff;
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: #a99ab9;
+    margin-top: 13px;
+}
+
+/* CARDS */
+
+.features {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 21px;
+}
+
+.card {
+    min-height: 205px;
+    padding: 27px 24px;
+    border-radius: 12px;
+    border: 1px solid #38234d;
+    background: linear-gradient(145deg,#1a1127,#100b19);
+    position: relative;
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg,#9333ea,#d8b4fe);
+    transition: .35s;
+}
+
+.card:hover::before {
+    width: 100%;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #a855f7;
+    box-shadow: 0 12px 35px rgba(126,34,206,.15);
+    background: linear-gradient(145deg,#241433,#120c1d);
+}
+
+.card-icon {
+    font-size: 29px;
+    margin-bottom: 17px;
+}
+
+.card h3 {
+    font-size: 13px;
+    letter-spacing: .5px;
+    color: #e9d5ff;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 11px;
+    line-height: 1.95;
+    color: #b8a9c7;
+}
+
+/* VALUES */
+
+.values {
+    padding: 75px 7%;
+    text-align: center;
+    background: linear-gradient(135deg,#1b102d,#0d0917,#21102f);
+    border-top: 1px solid #43245e;
+    border-bottom: 1px solid #43245e;
+}
+
+.values h2 {
+    font-family: 'Orbitron',sans-serif;
+    color: #d8b4fe;
+    font-size: clamp(20px,4vw,31px);
+    line-height: 1.6;
+}
+
+.values p {
+    max-width: 680px;
+    margin: 20px auto 30px;
+    color: #c1b1d2;
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+/* FINAL CTA */
+
+.final-cta {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.final-cta h2 {
+    font-family: 'Orbitron',sans-serif;
+    font-size: clamp(22px,4vw,35px);
+    color: #f3e8ff;
+    line-height: 1.6;
+}
+
+.final-cta p {
+    color: #b9a9c9;
+    font-size: 12px;
+    margin: 15px auto 28px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 38px 20px;
+    text-align: center;
+    border-top: 1px solid #38234b;
+    background: #07040d;
+}
+
+footer h3 {
+    font-family: 'Orbitron',sans-serif;
+    color: #c084fc;
+    font-size: 16px;
+    letter-spacing: 3px;
+}
+
+footer p {
+    color: #9486a3;
+    font-size: 10px;
+    line-height: 2;
+    margin-top: 13px;
+}
+
+.footer-tag {
+    margin-top: 20px;
+    color: #c4a5fd;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+footer .copyright {
+    margin-top: 17px;
+    color: #655a72;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero > * {
+    animation: fadeUp .8s ease both;
+}
+
+.hero h1 {
+    animation-delay: .12s;
+}
+
+.hero h2 {
+    animation-delay: .2s;
+}
+
+.hero-description {
+    animation-delay: .3s;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .features {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .nav {
+        gap: 14px;
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    .nav {
+        gap: 10px;
+    }
+
+    .nav a:not(.nav-join) {
+        display: none;
+    }
+
+    .nav .nav-join {
+        font-size: 10px;
+        padding: 9px 12px;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 85px 17px;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px,10vw,58px);
+        letter-spacing: 2px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .intro-strip {
+        margin: 0 13px 55px;
+        padding: 20px 8px;
+        gap: 8px;
+    }
+
+    .strip-item strong {
+        font-size: 10px;
+    }
+
+    .strip-item span {
+        font-size: 8px;
+    }
+
+    .giveaway {
+        margin: 0 13px 55px;
+        padding: 28px 15px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: auto;
+    }
+
+    .values {
+        padding: 60px 20px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<canvas id="stars"></canvas>
+
+<!-- HEADER -->
+
+<header>
+    <a class="logo" href="#">♟ VOIDBOUND<span>_</span></a>
+
+    <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#features">Experience</a>
+        <a href="#about">About</a>
+
+        <a class="nav-join"
+        href="https://www.chess.com/club/void-chess-2/join?utm_campaign=club_invite_link&utm_source=chesscom&utm_medium=copy"
+        target="_blank" rel="noopener noreferrer">
+        JOIN COUNCIL
+        </a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<main>
+
+<div class="hero" id="home">
+
+    <div class="eyebrow">✦ WELCOME TO THE VOID ✦</div>
+
+    <h1>VOIDBOUND<br>COUNCIL</h1>
+
+    <h2>The Realm Between Moves.</h2>
+
+    <div class="hero-line"></div>
+
+    <p class="hero-description">
+        A Global Chess Community United by Mind • Guided by Purpose.
+        A place where strategy meets friendship, ambition meets opportunity,
+        and every move becomes part of something greater.
+    </p>
+
+    <a class="join-btn"
+    href="https://www.chess.com/club/void-chess-2/join?utm_campaign=club_invite_link&utm_source=chesscom&utm_medium=copy"
+    target="_blank" rel="noopener noreferrer">
+        ♟ &nbsp; JOIN THE COUNCIL
+    </a>
+
+</div>
+
+<!-- COMMUNITY HIGHLIGHTS -->
+
+<div class="intro-strip">
+
+    <div class="strip-item">
+        <strong>♟ GLOBAL</strong>
+        <span>One chess community</span>
+    </div>
+
+    <div class="strip-item">
+        <strong>🏆 COMPETITIVE</strong>
+        <span>Play and improve</span>
+    </div>
+
+    <div class="strip-item">
+        <strong>🤝 UNITED</strong>
+        <span>Friends and connections</span>
+    </div>
+
+</div>
+
+<!-- GIVEAWAY -->
+
+<div class="giveaway">
+
+    <div class="diamond">💎</div>
+
+    <h2>DIAMOND & PLATINUM MEMBERSHIP GIVEAWAY</h2>
+
+    <p>
+        Something special is coming to the Council!
+        Exclusive Chess.com Diamond and Platinum Membership
+        giveaways are coming soon. Stay connected and don't miss out.
+    </p>
+
+</div>
+
+<!-- FEATURES -->
+
+<section id="features">
+
+    <div class="section-heading">
+        <div class="small">✦ DISCOVER THE COUNCIL ✦</div>
+        <h2>THE VOIDBOUND EXPERIENCE</h2>
+        <p>More than a chess club. A community built around every move.</p>
+    </div>
+
+    <div class="features">
+
+        <div class="card">
+            <div class="card-icon">🏆</div>
+            <h3>REGULAR TOURNAMENTS & MATCHES</h3>
+            <p>Pure competitive arena play. Challenge fellow members, test your skills and experience the thrill of competition.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📈</div>
+            <h3>IMPROVE DAILY</h3>
+            <p>Dedicated tracking to analyze lines, understand your progress and develop stronger chess skills every day.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">👥</div>
+            <h3>ACTIVE COMMUNITY</h3>
+            <p>Real-time strategy chats, engaging discussions and exciting variant events with fellow chess enthusiasts.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🤝</div>
+            <h3>SAFE AND FRIENDLY</h3>
+            <p>A protected, welcoming home for chess players. Respect, sportsmanship and friendship come first.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🧩</div>
+            <h3>FREE DAILY PUZZLES</h3>
+            <p>Fresh tactical riddles every 24 hours to sharpen your calculation, improve your vision and challenge your mind.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>A LITTLE CHAOS ALWAYS</h3>
+            <p>Unpredictable variant games to entertain, surprise and challenge members beyond traditional chess.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📅</div>
+            <h3>EVENTS & COMMUNITY</h3>
+            <p>Active strategy forums, community discussions and exciting variant nights. There's always something happening.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⭐</div>
+            <h3>FRIENDS & MEMORIES</h3>
+            <p>Build meaningful connections, share experiences and create memorable moments that go beyond the chessboard.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🎓</div>
+            <h3>TITLED PLAYERS</h3>
+            <p>Learn from master players, discover new insights and gain inspiration from experienced chess minds.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">👑</div>
+            <h3>ALL SKILL LEVELS WELCOME</h3>
+            <p>Beginner, intermediate or advanced. Every player has a place in the Council. Your journey starts with one move.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COMMUNITY MESSAGE -->
+
+<div class="values" id="about">
+
+    <h2>UNITED BY MIND<br>GUIDED BY PURPOSE</h2>
+
+    <p>
+        We believe chess is more than a game.
+        It is a world of ideas, friendships, challenges and possibilities.
+        Every player has a story. Every match has a purpose.
+        Together, we build something greater than the board itself.
+    </p>
+
+    <div class="eyebrow">✦ ONE COUNCIL • ONE COMMUNITY ✦</div>
+
+</div>
+
+<!-- FINAL JOIN -->
+
+<div class="final-cta">
+
+    <h2>YOUR NEXT MOVE<br>STARTS HERE.</h2>
+
+    <p>
+        Better Players. Bigger Dreams.<br>
+        Play, Grow, Win Together.
+    </p>
+
+    <a class="join-btn"
+    href="https://www.chess.com/club/void-chess-2/join?utm_campaign=club_invite_link&utm_source=chesscom&utm_medium=copy"
+    target="_blank" rel="noopener noreferrer">
+        ♟ JOIN VOIDBOUND_COUNCIL
+    </a>
+
+</div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>♟ VOIDBOUND_COUNCIL</h3>
+
+    <p>
+        The Realm Between Moves.<br>
+        A Global Chess Community.<br>
+        United by Mind • Guided by Purpose.
+    </p>
+
+    <div class="footer-tag">
+        ✦ PLAY • GROW • WIN TOGETHER ✦
+    </div>
+
+    <p class="copyright">
+        © 2026 VOIDBOUND_COUNCIL. All Rights Reserved.
+    </p>
+
+</footer>
+
+<!-- ANIMATED STAR PARTICLES -->
+
+<script>
+(function() {
+
+    const canvas = document.getElementById("stars");
+    const ctx = canvas.getContext("2d");
+
+    let width, height;
+    let particles = [];
+
+    function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+
+        particles = [];
+
+        const count = Math.min(
+            110,
+            Math.floor(width * height / 10000)
+        );
+
+        for(let i = 0; i < count; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                size: Math.random() * 1.7 + .3,
+                speed: Math.random() * .25 + .08,
+                opacity: Math.random() * .65 + .2,
+                twinkle: Math.random() * .02 + .005
+            });
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0,0,width,height);
+
+        particles.forEach(p => {
+
+            p.y += p.speed;
+            p.opacity += Math.sin(Date.now() * p.twinkle) * .002;
+
+            if(p.y > height) {
+                p.y = -5;
+                p.x = Math.random() * width;
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x,p.y,p.size,0,Math.PI * 2);
+
+            ctx.fillStyle =
+                `rgba(215,180,255,${Math.max(.15,Math.min(.9,p.opacity))})`;
+
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = "#a855f7";
+            ctx.fill();
+
+        });
+
+        ctx.shadowBlur = 0;
+        requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("resize",resize);
+
+    resize();
+    animate();
+
+})();
+</script>
+
+</body>
+</html>
